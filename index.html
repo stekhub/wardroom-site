@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wardroom · A modern Usenet newsreader, free and open source</title>
+    <meta name="description" content="Wardroom is a modern newsreader for Usenet and NNTP newsgroups. Read text discussions as conversations. Self-hosted today, a Windows app is coming soon. Free and open source." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://wardroom.news/" />
+    <meta name="theme-color" content="#06080c" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- The card that chats and social sites show for a link to this page. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wardroom" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://wardroom.news/" />
+    <meta property="og:title" content="Wardroom · Newsgroups deserve a modern home" />
+    <meta property="og:description" content="The modern newsreader for Usenet and NNTP newsgroups. Self-hosted, with a Windows app coming soon. Free and open source." />
+    <meta property="og:image" content="https://wardroom.news/assets/social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Wardroom: Newsgroups deserve a modern home. The app shows a newsgroup with its discussions as cards." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wardroom · Newsgroups deserve a modern home" />
+    <meta name="twitter:description" content="The modern newsreader for Usenet and NNTP newsgroups. Self-hosted, with a Windows app coming soon. Free and open source." />
+    <meta name="twitter:image" content="https://wardroom.news/assets/social-card.png" />
+    <meta name="twitter:image:alt" content="Wardroom: Newsgroups deserve a modern home. The app shows a newsgroup with its discussions as cards." />
+
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/logo/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- What the page is about, for search engines. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://wardroom.news/#site",
+            "url": "https://wardroom.news/",
+            "name": "Wardroom",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://wardroom.news/#app",
+            "name": "Wardroom",
+            "description": "Wardroom is a modern newsreader for Usenet and NNTP newsgroups. Read text discussions as conversations. Self-hosted today, a Windows app is coming soon. Free and open source.",
+            "url": "https://wardroom.news/",
+            "image": "https://wardroom.news/assets/social-card.png",
+            "screenshot": "https://wardroom.news/assets/screens/thread-dark.webp",
+            "applicationCategory": "CommunicationApplication",
+            "applicationSubCategory": "Newsreader",
+            "operatingSystem": "Linux",
+            "isAccessibleForFree": true,
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "sameAs": [
+              "https://github.com/stekhub/wardroom"
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+  <body>
+    <!-- Icons: Lucide (ISC license), drawn once here and used by reference. -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="i-square-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+    <symbol id="i-calendar-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v3"/><path d="M21 10.69V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h7.25"/><path d="m22 21-1.875-1.875"/><path d="M3 9h18"/><path d="M8 2v3"/><circle cx="18" cy="17" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-accessibility" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></symbol>
+    <symbol id="i-lock-keyhole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-layout-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/></symbol>
+    <symbol id="i-columns-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav-inner">
+        <a class="nav-brand" href="#top">
+          <img src="assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />
+          Wardroom
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#start">How it works</a>
+          <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md">Guide</a>
+          <a href="https://github.com/stekhub/wardroom" class="keep">GitHub</a>
+        </div>
+        <a class="button button-primary button-small" href="#install">Get Wardroom</a>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- ───────── Hero: logo, name, statement, install ───────── -->
+      <header class="hero" id="top">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="glow glow-a"></div>
+          <div class="glow glow-b"></div>
+          <div class="glow glow-c"></div>
+        </div>
+
+        <div class="wrap">
+          <div class="hero-logo enter">
+            <img src="assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-name enter" style="--delay: 0.05s">Wardroom</span>
+            <span class="hero-kind enter" style="--delay: 0.08s">The modern Usenet newsreader</span>
+            <span class="hero-line enter" style="--delay: 0.12s">Newsgroups deserve<br />a modern home.</span>
+          </h1>
+          <p class="hero-lede enter" style="--delay: 0.2s">
+            Read and write in Usenet newsgroups and on every other NNTP server. Threads read like conversations, decades
+            of archives are one jump away, and it runs <strong>on your own server</strong>, with a
+            <strong>Windows app</strong> coming soon. Free and open source.
+          </p>
+
+          <!--
+            The Windows app is the first step after 1.0. Until it is released, "Windows" is a tab marked "Soon".
+            When it is released: put the tab and the panel at the end of this comment back in front of the
+            "Self-hosted" ones, give that tab aria-selected="false" and tabindex="-1" and its panel "hidden", and
+            take back the texts that say "coming soon" (descriptions in the head, hero, "Install", "What Wardroom is").
+
+              <button class="tab" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" />
+                </svg>
+                Windows
+              </button>
+
+            <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows">
+              <div class="panel-head">
+                <h2>Wardroom for Windows</h2>
+                <p>Its own window. No setup, nothing else to install.</p>
+              </div>
+              <div class="code code-big">
+                <pre><span class="prompt">&gt; </span><code>winget install stekhub.Wardroom</code></pre>
+                <button class="copy" data-copy="winget install stekhub.Wardroom">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
+                </button>
+              </div>
+              <p class="panel-note">
+                Wardroom comes through winget, the official package manager of Windows. Open a terminal, paste the
+                command, and Windows downloads and installs it.
+              </p>
+              <div class="panel-foot">
+                <span>Windows 11</span>
+                <span>Update later with <code>winget upgrade stekhub.Wardroom</code></span>
+              </div>
+            </div>
+          -->
+          <section class="install enter" id="install" style="--delay: 0.28s" aria-label="Install Wardroom">
+            <div class="tabs" role="tablist" aria-label="Where to run Wardroom">
+              <button class="tab" role="tab" id="tab-server" aria-controls="panel-server" aria-selected="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-container" /></svg>
+                Self-hosted
+              </button>
+              <span class="tab-spacer"></span>
+              <button class="tab" disabled>Windows <span class="soon">Soon</span></button>
+              <button class="tab" disabled>macOS <span class="soon">Soon</span></button>
+              <button class="tab" disabled>Linux <span class="soon">Soon</span></button>
+            </div>
+
+            <div class="panel" role="tabpanel" id="panel-server" aria-labelledby="tab-server">
+              <div class="panel-head">
+                <h2>Wardroom on your server</h2>
+                <p>One container. Open it in any browser, on any device.</p>
+              </div>
+              <div class="steps-inline">
+                <div>
+                  <p class="step-label"><b>1</b> Save this as <code>compose.yaml</code></p>
+                  <div class="code">
+                    <pre id="compose"><span class="key">services</span>:
+  <span class="key">wardroom</span>:
+    <span class="key">image</span>: ghcr.io/stekhub/wardroom:latest
+    <span class="key">restart</span>: unless-stopped
+    <span class="key">ports</span>:
+      - "8119:8119"
+    <span class="key">volumes</span>:
+      - ./config:/config</pre>
+                    <button class="copy" data-copy-from="compose">
+                      <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p class="step-label"><b>2</b> Start it, then open <code>http://localhost:8119</code></p>
+                  <div class="code">
+                    <pre><span class="prompt">$ </span><code>docker compose up -d</code></pre>
+                    <button class="copy" data-copy="docker compose up -d">
+                      <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-foot">
+                <span>amd64 and arm64, also on a Raspberry Pi</span>
+                <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md">
+                  <svg class="icon" aria-hidden="true"><use href="#i-book-open" /></svg>
+                  All settings in the guide
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- The application itself -->
+          <div class="stage enter" style="--delay: 0.4s" id="stage">
+            <div class="stage-tools">
+              <div class="switch" role="group" aria-label="Theme of the screenshots">
+                <button data-set-theme="dark" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>Dark
+                </button>
+                <button data-set-theme="light" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>Light
+                </button>
+              </div>
+            </div>
+            <figure class="window themed" data-theme="dark">
+              <div class="window-bar" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="title"><img src="assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />Wardroom</span>
+              </div>
+              <div class="shot">
+                <img
+                  class="dark"
+                  src="assets/screens/thread-dark.webp"
+                  width="2880"
+                  height="1800"
+                  alt="A discussion in Wardroom: replies are indented under the article they answer, quotes are set apart, and the subscribed groups are listed on the left with their unread counts."
+                  decoding="async"
+                />
+                <img
+                  class="light"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-src="assets/screens/thread-light.webp"
+                  width="2880"
+                  height="1800"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </header>
+
+      <section class="facts" aria-label="At a glance">
+        <ul class="wrap">
+          <li class="reveal"><b>Any news server</b><span>Usenet, or a server of your own</span></li>
+          <li class="reveal" style="--delay: 0.06s"><b>Made for text</b><span>Discussions, not downloads</span></li>
+          <li class="reveal" style="--delay: 0.12s"><b>Free and open source</b><span>AGPL, no ads, no paid tier</span></li>
+          <li class="reveal" style="--delay: 0.18s"><b>Yours</b><span>No analytics, no tracking</span></li>
+        </ul>
+      </section>
+
+      <!-- ───────── Discover ───────── -->
+      <section class="section" id="features">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg>Discover Usenet groups</p>
+            <h2>Find the groups that are <em>still alive</em>.</h2>
+            <p class="section-lede">
+              A server can offer tens of thousands of groups, and many went quiet long ago. Wardroom measures how many
+              articles each one gets per day and puts the lively ones first.
+            </p>
+            <ul class="points">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-activity" /></svg>
+                <span>Sort by activity and see at a glance where people still talk.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                <span>Search every group by name or description as you type.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+                <span>Subscribe with one click. Every group gets an icon that fits its topic.</span>
+              </li>
+            </ul>
+          </div>
+          <figure class="crop crop-column from-top themed reveal" data-theme="dark" style="--delay: 0.1s">
+            <img
+              class="dark"
+              src="assets/screens/discover-dark.webp"
+              width="2880"
+              height="1800"
+              alt="The discover view: groups sorted by activity, each with its articles per day and a star to subscribe."
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="light"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              data-src="assets/screens/discover-light.webp"
+              width="2880"
+              height="1800"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ───────── Time machine ───────── -->
+      <section class="section">
+        <div class="wrap split flip">
+          <div class="reveal">
+            <p class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar-search" /></svg>Decades of Usenet archives
+            </p>
+            <h2>Pick a date. Read the group <em>as it was</em>.</h2>
+            <p class="section-lede">
+              Newsgroups hold decades of conversation. Wardroom finds the right place on the server in seconds, without
+              downloading everything in between. A debate from twenty years ago is as close as today's.
+            </p>
+            <ul class="points">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-calendar-search" /></svg>
+                <span>Jump to any day and read on from there, in both directions.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-database" /></svg>
+                <span>What you have read stays on your machine and opens at once.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="dial reveal" style="--delay: 0.1s">
+            <div class="dial-top">
+              <div class="dial-group">
+                <i><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg></i>
+                alt.folklore.computers
+              </div>
+              <output class="dial-year" id="dial-year" for="dial-range">1994</output>
+            </div>
+            <input id="dial-range" type="range" min="1986" max="2026" value="1994" aria-label="Year" />
+            <div class="dial-ticks" aria-hidden="true">
+              <span>1986</span><span>1996</span><span>2006</span><span>2016</span><span>2026</span>
+            </div>
+            <ul class="dial-list" id="dial-list" aria-live="polite"></ul>
+            <p class="dial-note">An illustration with made-up subjects. Move the slider.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Your way ───────── -->
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-layout-list" /></svg>A newsreader your way</p>
+            <h2>Modern cards or <em>classic three panes</em>. You choose.</h2>
+            <p class="section-lede">
+              Read a group as cards with a preview of every discussion, or as a dense list of subjects with a reading
+              pane. Light or dark. With the mouse or without it.
+            </p>
+          </div>
+
+          <div class="views reveal">
+            <div class="pills" role="tablist" aria-label="Views">
+              <button class="pill" role="tab" id="view-tab-cards" aria-controls="view-cards" aria-selected="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-layout-list" /></svg>Cards
+              </button>
+              <button
+                class="pill"
+                role="tab"
+                id="view-tab-classic"
+                aria-controls="view-classic"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-columns-2" /></svg>Classic view
+              </button>
+              <button
+                class="pill"
+                role="tab"
+                id="view-tab-thread"
+                aria-controls="view-thread"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-messages-square" /></svg>Conversation
+              </button>
+              <div class="switch" role="group" aria-label="Theme of the screenshots">
+                <button data-set-theme="dark" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>Dark
+                </button>
+                <button data-set-theme="light" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>Light
+                </button>
+              </div>
+            </div>
+
+            <div class="view-stage">
+              <figure class="window themed" data-theme="dark" role="tabpanel" id="view-cards" aria-labelledby="view-tab-cards">
+                <div class="window-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></div>
+                <div class="shot">
+                  <img
+                    class="dark"
+                    src="assets/screens/group-dark.webp"
+                    width="2880"
+                    height="1800"
+                    alt="A group as cards: each discussion with its author, the number of messages, the new ones and the first lines of its text."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    class="light"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-src="assets/screens/group-light.webp"
+                    width="2880"
+                    height="1800"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="view-caption" hidden>
+                  Every discussion with its first lines, sorted by newest, latest activity or most discussed.
+                </figcaption>
+              </figure>
+              <figure class="window themed" data-theme="dark" role="tabpanel" id="view-classic" aria-labelledby="view-tab-classic" hidden>
+                <div class="window-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></div>
+                <div class="shot">
+                  <img
+                    class="dark"
+                    src="assets/screens/classic-dark.webp"
+                    width="2880"
+                    height="1800"
+                    alt="The classic view: a compact list of subjects on the left and the selected article in a reading pane on the right."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    class="light"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-src="assets/screens/classic-light.webp"
+                    width="2880"
+                    height="1800"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="view-caption" hidden>
+                  A compact tree of subjects and a reading pane, beside the list or below it. The split is yours to move.
+                </figcaption>
+              </figure>
+              <figure class="window themed" data-theme="dark" role="tabpanel" id="view-thread" aria-labelledby="view-tab-thread" hidden>
+                <div class="window-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></div>
+                <div class="shot">
+                  <img
+                    class="dark"
+                    src="assets/screens/thread-dark.webp"
+                    width="2880"
+                    height="1800"
+                    alt="A discussion as a conversation, with replies indented under the article they answer."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    class="light"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-src="assets/screens/thread-light.webp"
+                    width="2880"
+                    height="1800"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="view-caption" hidden>
+                  A thread as a conversation: who answered whom, what is new, and quotes set apart from the reply.
+                </figcaption>
+              </figure>
+            </div>
+            <p class="view-caption" id="view-caption"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Search ───────── -->
+      <section class="section">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>Search your newsgroups</p>
+            <h2>Every word, <em>found</em>.</h2>
+            <p class="section-lede">
+              Full-text search over everything Wardroom has stored, in one group or in all of them. Results come with
+              the passage that matched.
+            </p>
+            <ul class="points">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                <span>Words and exact phrases, always one keystroke away at the top of the page.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole" /></svg>
+                <span>The index lives on your machine. What you search for goes nowhere.</span>
+              </li>
+            </ul>
+          </div>
+          <figure class="crop crop-column from-top themed reveal" data-theme="dark" style="--delay: 0.1s">
+            <img
+              class="dark"
+              src="assets/screens/search-dark.webp"
+              width="2880"
+              height="1800"
+              alt="Search results for the word manual, from three groups, each with the matching passage."
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="light"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              data-src="assets/screens/search-light.webp"
+              width="2880"
+              height="1800"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ───────── Everything else ───────── -->
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-shield-check" /></svg>Built with care</p>
+            <h2>Private, secure and <em>pleasant to use</em>.</h2>
+          </div>
+
+          <div class="bento">
+            <article class="card wide reveal">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check" /></svg></div>
+              <h3>Locked, and yours alone</h3>
+              <p>Wardroom runs where you put it, and keeps what it knows to itself.</p>
+              <ul class="points">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Two-factor authentication with an authenticator app, and recovery codes.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>The password of your news server is stored encrypted.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Wrong logins are slowed down, more with every attempt.</span>
+                </li>
+              </ul>
+              <div class="otp" aria-hidden="true">
+                <span>4</span><span>8</span><span>2</span><span>9</span><span class="on">1</span><span></span>
+              </div>
+            </article>
+
+            <article class="card mid reveal" style="--delay: 0.08s">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye-off" /></svg></div>
+              <h3>Mute the noise</h3>
+              <p>
+                Ignore authors, threads, whole groups or words in subjects. What you ignore is gone from every list and
+                every count, and one click brings it back.
+              </p>
+              <div class="chips" aria-hidden="true">
+                <span class="struck">MAKE MONEY FAST</span>
+                <span class="struck">an author</span>
+                <span class="struck">a thread</span>
+                <span>everything else</span>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-square-pen" /></svg></div>
+              <h3>Join the conversation</h3>
+              <p>
+                Start a discussion or reply, in one group or in several. Wardroom quotes for you and lets you say where
+                the answers should go.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--delay: 0.08s">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard" /></svg></div>
+              <h3>Hands on the keyboard</h3>
+              <ul class="keys">
+                <li><kbd>N</kbd> Next unread article</li>
+                <li><kbd>J</kbd> <kbd>K</kbd> Next and previous article</li>
+                <li><kbd>R</kbd> Reply</li>
+                <li><kbd>C</kbd> Mark the thread as read and go on</li>
+              </ul>
+            </article>
+
+            <article class="card tall card-phone reveal" style="--delay: 0.16s">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-smartphone" /></svg></div>
+              <h3>On your phone, too</h3>
+              <p>Self-hosted, Wardroom is one address for all your devices. The page fits a narrow screen.</p>
+              <div class="phone">
+                <img
+                  src="assets/screens/mobile-group-dark.webp"
+                  width="1170"
+                  height="2532"
+                  alt="A group on a phone, with its discussions as cards."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-database" /></svg></div>
+              <h3>Fast, because it is local</h3>
+              <p>
+                Wardroom synchronizes your groups in the background and stores the articles. A size limit keeps the
+                cache in check.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--delay: 0.08s">
+              <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-accessibility" /></svg></div>
+              <h3>For everyone</h3>
+              <p>
+                Built to WCAG 2.2 AA in the light and the dark theme: clear contrast, visible focus, and every function
+                reachable without a mouse.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Three steps ───────── -->
+      <section class="section" id="start">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg>How it works</p>
+            <h2>Reading in <em>three steps</em>.</h2>
+          </div>
+          <ol class="start">
+            <li class="reveal">
+              <h3>Install</h3>
+              <p>As one container on your server. A Windows app that installs with one command is coming soon.</p>
+            </li>
+            <li class="reveal" style="--delay: 0.08s">
+              <h3>Connect</h3>
+              <p>A short wizard asks for a login for you and for the address of your news server.</p>
+            </li>
+            <li class="reveal" style="--delay: 0.16s">
+              <h3>Read</h3>
+              <p>Subscribe to the groups you like. Wardroom keeps them up to date and counts what is new.</p>
+            </li>
+          </ol>
+          <div class="about reveal">
+            <h3>What Wardroom is</h3>
+            <p>
+              Wardroom is a newsreader: an NNTP client for reading and writing in Usenet newsgroups and on any other
+              news server. It runs self-hosted, as one Docker container that you open in the browser. An app for
+              Windows is coming soon. Wardroom is the reader, not the server, so you need access to a news server: a Usenet
+              provider, or a server run by a project, a company or yourself. It is made for text discussions and does
+              not download binaries or attachments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Closing ───────── -->
+      <section class="cta">
+        <div class="wrap reveal">
+          <img src="assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />
+          <h2>Give newsgroups <em>a modern home</em>.</h2>
+          <p>Free, open source, and ready when you are.</p>
+          <div class="cta-actions">
+            <a class="button button-primary" href="#install">
+              Get Wardroom <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a class="button button-ghost" href="https://github.com/stekhub/wardroom">
+              <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg> Star on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span class="footer-brand">
+          <img src="assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />
+          Wardroom
+        </span>
+        <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md">User guide</a>
+        <a href="https://github.com/stekhub/wardroom/releases">Releases</a>
+        <a href="https://github.com/stekhub/wardroom">Source code</a>
+        <a href="https://github.com/stekhub/wardroom/blob/main/LICENSE">License: AGPL</a>
+      </div>
+    </footer>
+
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>
