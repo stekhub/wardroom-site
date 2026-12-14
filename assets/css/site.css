@@ -439,6 +439,10 @@ button {
   white-space: nowrap;
   transition: color 0.2s;
 }
+.tab .icon {
+  /* The middle of the line is below the middle of the capitals, so the icon moves up to the letters. */
+  transform: translateY(-1px);
+}
 .tab:hover:not([disabled]) {
   color: var(--text);
 }
@@ -544,6 +548,74 @@ button {
   background: rgb(77 181 251 / 0.16);
   color: var(--blue);
   font-size: 12px;
+}
+/* Steps that are told in words, as in the Windows panel: the text stands under the label of its step. */
+.steps-guide {
+  list-style: none;
+  gap: 16px;
+}
+.steps-guide .step-label {
+  font-size: 15.5px;
+  font-weight: 560;
+  color: var(--text);
+}
+.steps-guide li > .step-label:last-child {
+  margin-bottom: 0;
+}
+.step-body {
+  margin-left: 32px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+.step-body strong {
+  font-weight: 650;
+  color: var(--text);
+}
+.step-body code {
+  font-family: var(--mono);
+  font-size: 0.93em;
+}
+.step-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 2px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.step-action a:not(.button) {
+  color: var(--blue-soft);
+}
+.step-action a:not(.button):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.foot-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-trust {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.panel-trust .icon {
+  margin-top: 0.2em;
+  color: var(--blue);
+}
+.panel-trust a {
+  color: var(--blue-soft);
+}
+.panel-trust a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .code {

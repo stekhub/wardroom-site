@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wardroom · A modern Usenet newsreader, free and open source</title>
-    <meta name="description" content="Wardroom is a modern newsreader for Usenet and NNTP newsgroups. Read text discussions as conversations. Self-hosted today, a Windows app is coming soon. Free and open source." />
+    <meta name="description" content="Wardroom is a modern newsreader for Usenet and NNTP newsgroups. Read text discussions as conversations, on Windows or self-hosted. Free and open source." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://wardroom.news/" />
     <meta name="theme-color" content="#06080c" />
@@ -16,7 +16,7 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://wardroom.news/" />
     <meta property="og:title" content="Wardroom · Newsgroups deserve a modern home" />
-    <meta property="og:description" content="The modern newsreader for Usenet and NNTP newsgroups. Self-hosted, with a Windows app coming soon. Free and open source." />
+    <meta property="og:description" content="The modern newsreader for Usenet and NNTP newsgroups. On Windows or self-hosted. Free and open source." />
     <meta property="og:image" content="https://wardroom.news/assets/social-card.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -24,7 +24,7 @@
     <meta property="og:image:alt" content="Wardroom: Newsgroups deserve a modern home. The app shows a newsgroup with its discussions as cards." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Wardroom · Newsgroups deserve a modern home" />
-    <meta name="twitter:description" content="The modern newsreader for Usenet and NNTP newsgroups. Self-hosted, with a Windows app coming soon. Free and open source." />
+    <meta name="twitter:description" content="The modern newsreader for Usenet and NNTP newsgroups. On Windows or self-hosted. Free and open source." />
     <meta name="twitter:image" content="https://wardroom.news/assets/social-card.png" />
     <meta name="twitter:image:alt" content="Wardroom: Newsgroups deserve a modern home. The app shows a newsgroup with its discussions as cards." />
 
@@ -49,13 +49,13 @@
             "@type": "SoftwareApplication",
             "@id": "https://wardroom.news/#app",
             "name": "Wardroom",
-            "description": "Wardroom is a modern newsreader for Usenet and NNTP newsgroups. Read text discussions as conversations. Self-hosted today, a Windows app is coming soon. Free and open source.",
+            "description": "Wardroom is a modern newsreader for Usenet and NNTP newsgroups. Read text discussions as conversations, on Windows or self-hosted. Free and open source.",
             "url": "https://wardroom.news/",
             "image": "https://wardroom.news/assets/social-card.png",
             "screenshot": "https://wardroom.news/assets/screens/thread-dark.webp",
             "applicationCategory": "CommunicationApplication",
             "applicationSubCategory": "Newsreader",
-            "operatingSystem": "Linux",
+            "operatingSystem": "Windows 11, Linux",
             "isAccessibleForFree": true,
             "license": "https://www.gnu.org/licenses/agpl-3.0.html",
             "offers": {
@@ -147,57 +147,101 @@
           </h1>
           <p class="hero-lede enter" style="--delay: 0.2s">
             Read and write in Usenet newsgroups and on every other NNTP server. Threads read like conversations, decades
-            of archives are one jump away, and it runs <strong>on your own server</strong>, with a
-            <strong>Windows app</strong> coming soon. Free and open source.
+            of archives are one jump away, and it runs <strong>on your desktop</strong> or
+            <strong>on your own server</strong>. Free and open source.
           </p>
 
           <!--
-            The Windows app is the first step after 1.0. Until it is released, "Windows" is a tab marked "Soon".
-            When it is released: put the tab and the panel at the end of this comment back in front of the
-            "Self-hosted" ones, give that tab aria-selected="false" and tabindex="-1" and its panel "hidden", and
-            take back the texts that say "coming soon" (descriptions in the head, hero, "Install", "What Wardroom is").
+            The Windows app is installed with the MSI of the release page. The package for winget waits for its
+            review, and the foot of the Windows panel says "Soon". When "winget install stekhub.Wardroom" works,
+            take that note away and add the command to the panel:
 
-              <button class="tab" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" />
-                </svg>
-                Windows
-              </button>
-
-            <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows">
-              <div class="panel-head">
-                <h2>Wardroom for Windows</h2>
-                <p>Its own window. No setup, nothing else to install.</p>
-              </div>
               <div class="code code-big">
                 <pre><span class="prompt">&gt; </span><code>winget install stekhub.Wardroom</code></pre>
                 <button class="copy" data-copy="winget install stekhub.Wardroom">
                   <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
                 </button>
               </div>
-              <p class="panel-note">
-                Wardroom comes through winget, the official package manager of Windows. Open a terminal, paste the
-                command, and Windows downloads and installs it.
-              </p>
-              <div class="panel-foot">
-                <span>Windows 11</span>
-                <span>Update later with <code>winget upgrade stekhub.Wardroom</code></span>
-              </div>
-            </div>
           -->
           <section class="install enter" id="install" style="--delay: 0.28s" aria-label="Install Wardroom">
             <div class="tabs" role="tablist" aria-label="Where to run Wardroom">
-              <button class="tab" role="tab" id="tab-server" aria-controls="panel-server" aria-selected="true">
+              <button class="tab" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="true">
+                <!-- The view box is tighter than the one of the line icons, so the filled squares look as large. -->
+                <svg class="icon" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" />
+                </svg>
+                Windows
+              </button>
+              <button
+                class="tab"
+                role="tab"
+                id="tab-server"
+                aria-controls="panel-server"
+                aria-selected="false"
+                tabindex="-1"
+              >
                 <svg class="icon" aria-hidden="true"><use href="#i-container" /></svg>
                 Self-hosted
               </button>
               <span class="tab-spacer"></span>
-              <button class="tab" disabled>Windows <span class="soon">Soon</span></button>
               <button class="tab" disabled>macOS <span class="soon">Soon</span></button>
               <button class="tab" disabled>Linux <span class="soon">Soon</span></button>
             </div>
 
-            <div class="panel" role="tabpanel" id="panel-server" aria-labelledby="tab-server">
+            <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows">
+              <div class="panel-head">
+                <h2>Wardroom for Windows</h2>
+                <p>Its own window. No setup, nothing else to install.</p>
+              </div>
+              <ol class="steps-inline steps-guide">
+                <li>
+                  <p class="step-label"><b>1</b> Download the installer</p>
+                  <div class="step-body step-action">
+                    <!-- The address and the line beside it name the version: change both with every release. -->
+                    <a
+                      class="button button-primary"
+                      href="https://github.com/stekhub/wardroom/releases/download/v1.1.0/Wardroom-1.1.0.msi"
+                    >
+                      <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                      Download for Windows
+                    </a>
+                    <span>
+                      Version 1.1.0, 115 MB ·
+                      <a href="https://github.com/stekhub/wardroom/releases">All versions</a>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <p class="step-label"><b>2</b> Open the file and confirm the warning of Windows</p>
+                  <p class="step-body">
+                    The installer is not signed, so Windows may say “Windows protected your PC”. Choose
+                    <strong>More info</strong>, then <strong>Run anyway</strong>.
+                  </p>
+                </li>
+                <li>
+                  <p class="step-label"><b>3</b> Follow the installer, then open Wardroom from the Start menu</p>
+                </li>
+              </ol>
+              <p class="panel-note panel-trust">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield-check" /></svg>
+                <span>
+                  Wardroom is open source. The installer is built on GitHub from the
+                  <a href="https://github.com/stekhub/wardroom">public source code</a>, so anyone can check what is
+                  in it. Nothing is hidden.
+                </span>
+              </p>
+              <div class="panel-foot">
+                <span>Windows 11</span>
+                <span>Update later by installing the new version over the old one</span>
+                <span class="foot-soon">Installing with winget <span class="soon">Soon</span></span>
+                <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md#wardroom-on-windows">
+                  <svg class="icon" aria-hidden="true"><use href="#i-book-open" /></svg>
+                  The Windows app in the guide
+                </a>
+              </div>
+            </div>
+
+            <div class="panel" role="tabpanel" id="panel-server" aria-labelledby="tab-server" hidden>
               <div class="panel-head">
                 <h2>Wardroom on your server</h2>
                 <p>One container. Open it in any browser, on any device.</p>
@@ -674,7 +718,7 @@
           <ol class="start">
             <li class="reveal">
               <h3>Install</h3>
-              <p>As one container on your server. A Windows app that installs with one command is coming soon.</p>
+              <p>On Windows with an installer, or as one container on your server.</p>
             </li>
             <li class="reveal" style="--delay: 0.08s">
               <h3>Connect</h3>
@@ -689,8 +733,8 @@
             <h3>What Wardroom is</h3>
             <p>
               Wardroom is a newsreader: an NNTP client for reading and writing in Usenet newsgroups and on any other
-              news server. It runs self-hosted, as one Docker container that you open in the browser. An app for
-              Windows is coming soon. Wardroom is the reader, not the server, so you need access to a news server: a Usenet
+              news server. It runs as an app on Windows 11, or self-hosted as one Docker container that you open
+              in the browser. Wardroom is the reader, not the server, so you need access to a news server: a Usenet
               provider, or a server run by a project, a company or yourself. It is made for text discussions and does
               not download binaries or attachments.
             </p>
