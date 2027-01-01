@@ -77,8 +77,29 @@
         <li><strong>In the browser or the app window:</strong> the cookies that keep you logged in and protect your requests, and display choices such as the theme.</li>
       </ul>
       <p>
-        In the Windows app, all of this is in the folder <code>%LOCALAPPDATA%\Wardroom</code>. In the container it is in
-        the <code>config</code> directory, except the log, which goes to the log of the container.
+        In the Windows app, all of this is in the folder <code>%LOCALAPPDATA%\Wardroom</code>. Without Microsoft Edge,
+        Wardroom opens in your default browser, which then keeps the cookies and display choices. In the container, the
+        data is in the <code>config</code> directory, with two exceptions: the log goes to the log of the container, and
+        the cookies and display choices are in the browser you use.
+      </p>
+
+      <h2 id="why">Why Wardroom uses this data</h2>
+      <p>
+        Wardroom stores data when you enter it, when it loads groups and articles from your server, and when you use the
+        app. It uses the data only to work as your newsreader:
+      </p>
+      <ul>
+        <li><strong>Your Wardroom account</strong> is used to log you in and to keep others out.</li>
+        <li><strong>Your Usenet server and its login</strong> are used to connect to that server, to load articles and to send your posts.</li>
+        <li><strong>Your posting identity</strong> is used only in your posts, as the sender and the signature.</li>
+        <li><strong>Newsgroups, articles and the search index</strong> are used to show discussions, to keep track of what you have read and to search. The names and email addresses of authors are used to show who wrote an article, to find it and to ignore authors you choose.</li>
+        <li><strong>Your choices</strong> are used to show Wardroom the way you set it up.</li>
+        <li><strong>Backups</strong> are used to go back if an update causes problems.</li>
+        <li><strong>Logs</strong> are used to find errors. The network address of a login helps you notice if somebody else tries to log in.</li>
+      </ul>
+      <p>
+        Wardroom does not use your data for advertising or profiles. It does not ask for health data, payment data or
+        your location.
       </p>
 
       <h2 id="sent">What Wardroom sends, and to whom</h2>
@@ -96,6 +117,10 @@
         posting identity, the subject, the text, your signature unless you leave it out, the groups, the date, an
         identifier that includes the domain of your email address, and the version of Wardroom. The server may add more,
         for example your IP address.
+      </p>
+      <p>
+        A reply also contains references to the earlier messages of the discussion. If you quote an article, it contains
+        the quoted text and the name of its author. You can edit or remove the quote before you send.
       </p>
       <p>
         <strong>Posts are public.</strong> Usenet servers around the world copy them, and archives may keep them for
@@ -156,7 +181,8 @@
       <p>
         <strong>To erase everything,</strong> quit or uninstall Wardroom and delete the folder
         <code>%LOCALAPPDATA%\Wardroom</code>. For the container, remove the container and delete the <code>config</code>
-        directory, and the key file if you keep it elsewhere.
+        directory, and the key file if you keep it elsewhere. If you used Wardroom in a normal browser, also delete the
+        cookies and site data for its address there.
       </p>
       <p>
         Backups are not changed when you delete something in Wardroom, so they can still contain it. Parts of deleted
