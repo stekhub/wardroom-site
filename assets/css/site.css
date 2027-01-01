@@ -1466,6 +1466,85 @@ kbd {
   color: var(--text);
 }
 
+/* ───────── Privacy policy: a page of text ───────── */
+
+.policy {
+  width: min(100% - 40px, 760px);
+  margin-inline: auto;
+  padding: 140px 0 100px;
+  color: var(--text-soft);
+}
+.policy h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.04;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.policy h2 {
+  margin-top: 56px;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.policy h3 {
+  margin-top: 30px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.policy p {
+  margin-top: 14px;
+}
+.policy .policy-date {
+  margin-bottom: 28px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.policy ul {
+  margin-top: 16px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.policy li {
+  margin-top: 10px;
+}
+.policy li::marker {
+  color: var(--blue);
+}
+.policy strong {
+  font-weight: 620;
+  color: var(--text);
+}
+.policy code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.policy a {
+  color: var(--blue-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.policy a:hover {
+  color: var(--text);
+}
+.policy-short {
+  margin-top: 32px;
+  padding: 26px 28px 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.policy-short h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+
 /* ───────── Motion ───────── */
 
 .enter {
