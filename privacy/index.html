@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · Wardroom</title>
+    <meta name="description" content="What the Usenet newsreader Wardroom stores on your computer, what it sends and to whom, how long data is kept and how you delete it." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://wardroom.news/privacy/" />
+    <meta name="theme-color" content="#06080c" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wardroom" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://wardroom.news/privacy/" />
+    <meta property="og:title" content="Wardroom · Privacy policy" />
+    <meta property="og:description" content="What Wardroom stores on your computer, what it sends and to whom, and how you delete it." />
+    <meta property="og:image" content="https://wardroom.news/assets/social-card.png" />
+
+    <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/logo/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav-inner">
+        <a class="nav-brand" href="/">
+          <img src="/assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />
+          Wardroom
+        </a>
+        <div class="nav-links">
+          <a href="/#features">Features</a>
+          <a href="/#start">How it works</a>
+          <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md">Guide</a>
+          <a href="https://github.com/stekhub/wardroom" class="keep">GitHub</a>
+        </div>
+        <a class="button button-primary button-small" href="/#install">Get Wardroom</a>
+      </div>
+    </nav>
+
+    <main id="main" class="policy">
+      <h1>Privacy policy</h1>
+      <p class="policy-date">Last changed on <time datetime="2027-01-01">January 1, 2027</time></p>
+      <p>
+        This policy is for Wardroom, the free and open-source Usenet newsreader published by stekhub. It covers the
+        Windows app and the self-hosted container, from version 1.1.0 on, and this website.
+      </p>
+
+      <div class="policy-short">
+        <h2>In short</h2>
+        <ul>
+          <li>Wardroom keeps its data on your computer or your own server. The publisher of Wardroom receives none of it.</li>
+          <li>There are no ads, no analytics, no tracking and no crash reports.</li>
+          <li>Wardroom talks to the Usenet server you enter. Once a day it also asks GitHub for a new version, which you can turn off.</li>
+          <li>What you post to a newsgroup is public, with the name and the email address you chose for it.</li>
+          <li>Uninstalling the Windows app keeps your data. To erase it, delete the data folder.</li>
+        </ul>
+      </div>
+
+      <h2 id="stored">What Wardroom stores</h2>
+      <p>Wardroom stores this data on the computer it runs on:</p>
+      <ul>
+        <li><strong>Your Wardroom account:</strong> the username, a hash of the password, and the sessions of the browsers that are logged in. With two-factor authentication also its secret and hashes of the recovery codes.</li>
+        <li><strong>Your Usenet server:</strong> its address and settings, and the username and password for it. The same for a separate posting server, if you use one.</li>
+        <li><strong>Your posting identity:</strong> the name, the email address and the signature you enter for your posts.</li>
+        <li><strong>Newsgroups and articles:</strong> the group list, your subscriptions, the headers of articles, the text of articles that were loaded, the articles you posted, and what you have read. Articles contain the names and email addresses of their authors.</li>
+        <li><strong>The search index:</strong> the words of the stored articles. Searches run on your computer and are not sent anywhere.</li>
+        <li><strong>Your choices:</strong> the settings, and the authors, discussions, groups and words you ignore.</li>
+        <li><strong>Backups:</strong> copies of the database, made before an update changes it. They contain everything listed above.</li>
+        <li><strong>Logs:</strong> technical events such as synchronizations, errors, and logins with the network address they came from. Logs can contain group names, subjects, author names and header lines. They never contain passwords, the username entered at a login, or the text of articles.</li>
+        <li><strong>In the browser or the app window:</strong> the cookies that keep you logged in and protect your requests, and display choices such as the theme.</li>
+      </ul>
+      <p>
+        In the Windows app, all of this is in the folder <code>%LOCALAPPDATA%\Wardroom</code>. In the container it is in
+        the <code>config</code> directory, except the log, which goes to the log of the container.
+      </p>
+
+      <h2 id="sent">What Wardroom sends, and to whom</h2>
+
+      <h3>To your Usenet server</h3>
+      <p>
+        Wardroom connects to the server you enter, to load groups and articles. The operator of that server sees your
+        IP address, your login if the server needs one, and which groups and articles you request and when. What the
+        operator does with this is up to the operator's own privacy policy.
+      </p>
+
+      <h3>When you post</h3>
+      <p>
+        Wardroom sends a post only when you press the button to send it. It contains the name and email address of your
+        posting identity, the subject, the text, your signature unless you leave it out, the groups, the date, an
+        identifier that includes the domain of your email address, and the version of Wardroom. The server may add more,
+        for example your IP address.
+      </p>
+      <p>
+        <strong>Posts are public.</strong> Usenet servers around the world copy them, and archives may keep them for
+        good. Wardroom cannot take a post back. You choose the name and the email address, so use ones you are willing
+        to make public.
+      </p>
+
+      <h3>To GitHub, for new versions</h3>
+      <p>
+        Five minutes after the start and then once a day, Wardroom asks GitHub for its latest release. The request
+        contains the version of Wardroom and nothing about you, your server or your groups. GitHub sees your IP address;
+        the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>
+        applies. You can turn this off under "Check for new versions" in the settings section "About".
+      </p>
+
+      <h3>Microsoft Edge and links</h3>
+      <p>
+        The window of the Windows app is a window of Microsoft Edge, with a profile of its own and with sync turned off.
+        Edge is a program of Microsoft, and the
+        <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a> applies to what Edge itself
+        does. Articles are shown as plain text, so opening one loads no images or trackers. When you open a link in an
+        article, the website behind it opens in your browser and sees your visit.
+      </p>
+
+      <p>Wardroom sends your data to nobody else, and nobody sells it.</p>
+
+      <h2 id="security">How your data is protected</h2>
+      <ul>
+        <li><strong>Passwords for Usenet servers</strong> and the secret of two-factor authentication are stored encrypted with AES-256-GCM.</li>
+        <li><strong>The key</strong> is protected by Windows in the Windows app, so only your Windows user on that computer can use it. In the container, the key is a file in the <code>config</code> directory; the <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md#advanced-keeping-the-encryption-key-outside-the-data-directory">user guide</a> explains how to keep it elsewhere.</li>
+        <li><strong>Your Wardroom password</strong> is stored only as an Argon2id hash.</li>
+        <li><strong>A login to a Usenet server</strong> is sent only over an encrypted connection (TLS) with a valid certificate. You can choose a connection without TLS only for a server without a login. Others on the network can then read what is transferred, including your posts.</li>
+        <li><strong>The Windows app</strong> can be reached only from your own computer, and it asks for your Wardroom password.</li>
+      </ul>
+      <p>
+        The rest of the data is not encrypted by Wardroom: articles, subscriptions, your posting identity, backups and
+        logs. Anyone who can open the data folder can read it. Encrypting the disk protects it if the computer is lost
+        or stolen.
+      </p>
+
+      <h2 id="kept">How long data is kept</h2>
+      <ul>
+        <li><strong>Articles</strong> stay while you subscribe to their group, also when the server no longer has them. When the database exceeds the size limit, 5 GB unless you change it, Wardroom deletes the text of the oldest articles and keeps their headers. You can turn the limit off.</li>
+        <li><strong>The search index</strong> follows the articles: what is deleted there also leaves the index.</li>
+        <li><strong>Backups:</strong> the two newest are kept. Older ones are deleted after an update that changed the database.</li>
+        <li><strong>Logs:</strong> 7 days in the Windows app. For the container, the settings of Docker decide.</li>
+        <li><strong>A login session</strong> ends after 30 minutes without use, or after 7 days with "Remember me".</li>
+        <li><strong>Everything else</strong> stays until you change or delete it.</li>
+      </ul>
+
+      <h2 id="delete">How you delete data</h2>
+      <ul>
+        <li><strong>Unsubscribing from a group</strong> removes its articles and what you have read there. Articles that also appear in another group you subscribe to stay.</li>
+        <li><strong>Removing the server</strong> in the settings deletes its login, your posting identity, its groups and subscriptions, and their articles.</li>
+        <li><strong>Resetting the account</strong> deletes the Wardroom account, its sessions and two-factor authentication. When you create the new account, the login for the Usenet server is deleted too. Your posting identity, groups, articles, read state and settings are kept.</li>
+        <li><strong>Uninstalling the Windows app</strong> removes the program and its entry for starting with Windows. It <strong>keeps</strong> the data folder, so a new installation finds your data again.</li>
+      </ul>
+      <p>
+        <strong>To erase everything,</strong> quit or uninstall Wardroom and delete the folder
+        <code>%LOCALAPPDATA%\Wardroom</code>. For the container, remove the container and delete the <code>config</code>
+        directory, and the key file if you keep it elsewhere.
+      </p>
+      <p>
+        Backups are not changed when you delete something in Wardroom, so they can still contain it. Parts of deleted
+        data can also remain in the database file until the space is used again. Erasing everything as described above
+        removes both. Copies you made yourself are yours to delete. Posts you sent stay on Usenet.
+      </p>
+
+      <h2 id="choices">Your choices</h2>
+      <p>
+        You can see and change your server, your posting identity and all settings in Wardroom at any time. You can read
+        Usenet without entering a posting identity. Your data is in files on your own computer, so you can copy them
+        whenever you like. The publisher has no access to your data, and so cannot look it up, send it to you or delete
+        it for you.
+      </p>
+
+      <h2 id="website">This website</h2>
+      <p>
+        wardroom.news sets no cookies and uses no analytics. Its fonts and images come from the site itself. It is hosted
+        on GitHub Pages, and GitHub may log the IP addresses of visitors for security, as the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>
+        says. Downloads also come from GitHub.
+      </p>
+
+      <h2 id="contact">Changes and contact</h2>
+      <p>
+        When Wardroom starts to handle data in another way, this page changes, and so does the date at the top. Earlier
+        versions are in the <a href="https://github.com/stekhub/wardroom-site/commits/main/privacy/index.html">public history of this page</a>.
+      </p>
+      <p>
+        Questions about privacy are welcome in the
+        <a href="https://github.com/stekhub/wardroom/issues">issues of the project on GitHub</a>. Issues are public, so
+        please leave out passwords, logs and other private details.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span class="footer-brand">
+          <img src="/assets/logo/wardroom-logo-dark.svg" alt="" width="495" height="299" />
+          Wardroom
+        </span>
+        <a href="https://github.com/stekhub/wardroom/blob/main/docs/user-guide.md">User guide</a>
+        <a href="https://github.com/stekhub/wardroom/releases">Releases</a>
+        <a href="https://github.com/stekhub/wardroom">Source code</a>
+        <a href="https://github.com/stekhub/wardroom/blob/main/LICENSE">License: AGPL</a>
+        <a href="/privacy/" aria-current="page">Privacy</a>
+      </div>
+    </footer>
+
+    <script src="/assets/js/site.js"></script>
+  </body>
+</html>
